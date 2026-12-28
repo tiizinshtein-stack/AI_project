@@ -1,0 +1,89 @@
+/*
+  העיצוב לפי אפיון המסכים, שקף 4 (דף הבית).
+  המידות הומרו מהמצגת: שקף ברוחב 12192000 EMU שווה 1280px.
+
+  צבעים מהמצגת:
+    רקע המסך     #C1DAF2
+    כרטיס        #C8DEF4
+    שם המשחק     #F5B82E
+    צל הכרטיס    #FF3399 בשקיפות 62.745%
+*/
+
+:host {
+  /* מאפשר לשכבת "בקרוב" להיפרס בדיוק מעל הכרטיסים (position: absolute בתוכה) */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+  background-color: #c1daf2;
+  direction: rtl;
+  padding: 24px 16px;
+}
+
+/* כותרת לקוראי מסך בלבד: במצגת אין כותרת גלויה בעמוד */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+  רשת הכרטיסים: עד 4 עמודות של 240px, ברווח אופקי 42px ואנכי 47px.
+  4 עמודות ורווחים = 1086px. במסך צר הכרטיסים יורדים לשורה הבאה.
+*/
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 240px);
+  justify-content: center;
+  gap: 47px 42px;
+  max-width: 1086px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*
+  כרטיס משחק: 240x218px, תכלת, פינות מעוגלות (16.667% מהצלע הקצרה), בלי מסגרת.
+  שם המשחק צהוב, 18pt (24px), מודגש, ממורכז, ומוצב בחלק התחתון של הכרטיס כמו במצגת.
+*/
+.game-card {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 240px;
+  max-width: 100%;
+  aspect-ratio: 2290046 / 2079653;
+  padding: 0 12px 24px;
+  border-radius: 36px;
+  background-color: #c8def4;
+  box-shadow: 0 2px 6px rgba(255, 51, 153, 0.62745);
+  color: #f5b82e;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.25s ease;
+}
+
+.game-card:hover {
+  transform: scale(1.05);
+}
+
+.game-card:focus-visible {
+  outline: 3px solid #f5b82e;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card {
+    transition: none;
+  }
+}

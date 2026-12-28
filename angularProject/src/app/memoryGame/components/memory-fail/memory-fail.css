@@ -1,0 +1,106 @@
+/*
+  הודעת הכישלון: שכבה מעל הלוח, בסגנון אפיון המסכים.
+
+  השכבה (:host) מטשטשת את הלוח שמאחוריה, כך שהכרטיסים נשארים נראים אבל עכורים.
+  במרכז יש ריבוע לבנבן שקוף למחצה.
+
+  צבעים מהמצגת:
+    כותרת  #F5B82E, 28pt (37px), מודגש
+    כפתור  כמו "משחק חדש" בשקף 8: #C8DEF4, צל #FF3399 בשקיפות 62.745%, טקסט לבן 18pt
+  טקסט הגוף כהה (#0E2841, הצבע tx2 של ערכת הצבעים של המצגת), כי לבן לא נקרא על רקע לבנבן.
+*/
+
+/* שכבה על כל הלוח: טשטוש של מה שמאחוריה, וגוון תכלת עדין */
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  direction: rtl;
+  background-color: rgba(193, 218, 242, 0.35);
+  backdrop-filter: blur(6px);
+  animation: fade-in 0.4s ease-out;
+}
+
+/* הריבוע הלבנבן השקוף למחצה, שמטשטש גם את מה שמאחוריו */
+.fail-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 420px;
+  max-width: 100%;
+  padding: 40px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 36px;
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 6px rgba(255, 51, 153, 0.62745);
+  text-align: center;
+}
+
+/* כותרת: צהוב, 28pt, מודגש */
+h1 {
+  margin: 0 0 8px;
+  color: #f5b82e;
+  font-size: 37px;
+  font-weight: 700;
+}
+
+p {
+  margin: 0;
+  color: #0e2841;
+  font-size: 24px;
+}
+
+.points {
+  font-weight: 700;
+}
+
+/* כפתור "משחק חדש": 145x63px, כמו בשקף 8 */
+.retry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 145px;
+  height: 63px;
+  margin-top: 16px;
+  padding: 0 24px;
+  border-radius: 10.5px;
+  background-color: #c8def4;
+  box-shadow: 0 2px 6px rgba(255, 51, 153, 0.62745);
+  color: #ffffff;
+  font-size: 24px;
+  text-decoration: none;
+  transition: transform 0.25s ease;
+}
+
+.retry:hover {
+  transform: scale(1.05);
+}
+
+.retry:focus-visible {
+  outline: 3px solid #f5b82e;
+  outline-offset: 4px;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    animation: none;
+  }
+
+  .retry {
+    transition: none;
+  }
+}

@@ -1,0 +1,172 @@
+/*
+  העיצוב לפי אפיון המסכים, שקף 9 (משחק הזיכרון – השיאים שלי).
+  המידות הומרו מהמצגת: שקף ברוחב 12192000 EMU שווה 1280px (9525 EMU לכל px).
+
+  צבעים מהמצגת:
+    רקע המסך   #C1DAF2
+    כותרת      #F5B82E, 28pt (37px), מודגש
+    שורה וכפתור #C8DEF4, צל #FF3399 בשקיפות 62.745% (טשטוש 6px, הזזה 2px למטה)
+    טקסט       לבן
+*/
+
+/* רקע המסך: ממלא את השטח ש-main נותן, כמו מסך המשחק */
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+  background-color: #c1daf2;
+  direction: rtl;
+  padding: clamp(16px, 4vh, 48px) 0 clamp(8px, 2vh, 24px);
+}
+
+.wins-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* כותרת במרכז, כפתור "משחק חדש" משמאל (254px מתוך 1280, כלומר 19.8%) */
+.wins-header {
+  position: relative;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 63px;
+  margin-bottom: 26px;
+}
+
+.wins-title {
+  margin: 0;
+  color: #f5b82e;
+  font-size: 37px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* כפתור "משחק חדש": 145x63px, פינות 10.5px (ברירת המחדל של מלבן מעוגל בפאוורפוינט) */
+.new-game {
+  position: absolute;
+  left: 19.8%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 145px;
+  height: 63px;
+  border-radius: 10.5px;
+  background-color: #c8def4;
+  box-shadow: 0 2px 6px rgba(255, 51, 153, 0.62745);
+  color: #ffffff;
+  font-size: 24px;
+  text-decoration: none;
+  transition: transform 0.25s ease;
+}
+
+.new-game:hover {
+  transform: translateY(-50%) scale(1.05);
+}
+
+.new-game:focus-visible {
+  outline: 3px solid #f5b82e;
+  outline-offset: 4px;
+}
+
+/*
+  רשימת השורות: רוחב 1013px (79% מהשקף), ממורכזת, רווח 19px בין שורות.
+  אם יש הרבה שורות הרשימה נגללת בתוך עצמה. ה-padding מונע חיתוך של הצל.
+*/
+.wins-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  box-sizing: border-box;
+  width: 79%;
+  max-width: 1013px;
+  margin: 0 auto;
+  padding: 4px 4px 12px;
+  list-style: none;
+  overflow-y: auto;
+}
+
+/* שורה: גובה 33px, פינות 5.5px, טקסט לבן 16pt (21px) במרכז */
+.win-row {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 32px;
+  box-sizing: border-box;
+  min-height: 33px;
+  border-radius: 5.5px;
+  background-color: #c8def4;
+  box-shadow: 0 2px 6px rgba(255, 51, 153, 0.62745);
+  color: #ffffff;
+  font-size: 21px;
+  text-align: center;
+}
+
+/*
+  הניצחון החדש: נכנס מלמעלה ומתבהר, ואז טבעת צהובה (#F5B82E, צבע הכותרת) מהבהבת סביבו.
+  בסוף האנימציה השורה חוזרת בדיוק לעיצוב של האפיון.
+*/
+.win-row.is-new {
+  animation:
+    row-enter 0.7s ease-out,
+    row-glow 0.9s ease-in-out 0.7s 3;
+}
+
+@keyframes row-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-32px);
+  }
+}
+
+@keyframes row-glow {
+  50% {
+    box-shadow:
+      0 0 0 4px #f5b82e,
+      0 2px 6px rgba(255, 51, 153, 0.62745);
+  }
+}
+
+/* במסכים צרים הכפתור יורד מתחת לכותרת, כדי שלא יכסה אותה */
+@media (max-width: 900px) {
+  .wins-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .new-game {
+    position: static;
+    transform: none;
+  }
+
+  .new-game:hover {
+    transform: scale(1.05);
+  }
+
+  .wins-list {
+    width: 92%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-game {
+    transition: none;
+  }
+
+  .win-row.is-new {
+    animation: none;
+  }
+}

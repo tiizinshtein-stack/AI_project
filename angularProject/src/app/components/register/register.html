@@ -1,0 +1,77 @@
+<section class="register">
+  <form class="card" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <h1 class="visually-hidden">הרשמה</h1>
+
+    <div class="fields">
+      <div class="field">
+        <label for="firstName">שם פרטי:</label>
+        <input id="firstName" type="text" formControlName="firstName" />
+        @let first = registerForm.controls.firstName;
+        @if ((first.touched || first.dirty) && first.errors) {
+          @if (first.errors['required']) { <p class="field-error">יש להזין שם פרטי</p> }
+          @else if (first.errors['minlength']) { <p class="field-error">שם פרטי חייב להכיל לפחות 2 תווים</p> }
+        }
+      </div>
+
+      <div class="field">
+        <label for="lastName">שם משפחה:</label>
+        <input id="lastName" type="text" formControlName="lastName" />
+        @let last = registerForm.controls.lastName;
+        @if ((last.touched || last.dirty) && last.errors) {
+          @if (last.errors['required']) { <p class="field-error">יש להזין שם משפחה</p> }
+          @else if (last.errors['minlength']) { <p class="field-error">שם משפחה חייב להכיל לפחות 2 תווים</p> }
+        }
+      </div>
+
+      <div class="field">
+        <label for="username">שם משתמש:</label>
+        <input id="username" type="text" formControlName="username" />
+        @let user = registerForm.controls.username;
+        @if ((user.touched || user.dirty) && user.errors) {
+          @if (user.errors['required']) { <p class="field-error">יש להזין שם משתמש</p> }
+          @else if (user.errors['minlength']) { <p class="field-error">שם משתמש חייב להכיל לפחות 3 תווים</p> }
+          @else if (user.errors['usernameExists']) { <p class="field-error">שם המשתמש כבר קיים במערכת</p> }
+        }
+      </div>
+
+      <div class="field">
+        <label for="idNumber">תעודת זהות:</label>
+        <input id="idNumber" type="text" inputmode="numeric" formControlName="idNumber" />
+        @let id = registerForm.controls.idNumber;
+        @if ((id.touched || id.dirty) && id.errors) {
+          @if (id.errors['required']) { <p class="field-error">יש להזין תעודת זהות</p> }
+          @else if (id.errors['pattern']) { <p class="field-error">תעודת זהות חייבת להכיל 9 ספרות בדיוק</p> }
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">כתובת מייל:</label>
+        <input id="email" type="email" formControlName="email" />
+        @let mail = registerForm.controls.email;
+        @if ((mail.touched || mail.dirty) && mail.errors) {
+          @if (mail.errors['required']) { <p class="field-error">יש להזין אימייל</p> }
+          @else if (mail.errors['email']) { <p class="field-error">כתובת האימייל אינה תקינה</p> }
+        }
+      </div>
+
+      <div class="field">
+        <label for="phoneNumber">מספר טלפון:</label>
+        <input id="phoneNumber" type="tel" formControlName="phoneNumber" />
+        @let phone = registerForm.controls.phoneNumber;
+        @if ((phone.touched || phone.dirty) && phone.errors) {
+          @if (phone.errors['required']) { <p class="field-error">יש להזין מספר טלפון</p> }
+          @else if (phone.errors['invalidPhoneNumber']) { <p class="field-error">מספר טלפון לא תקין (צריך להתחיל ב-0 ולהכיל 9 או 10 ספרות)</p> }
+          @else if (phone.errors['phoneNumberExists']) { <p class="field-error">מספר הטלפון כבר רשום במערכת</p> }
+        }
+      </div>
+    </div>
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="loading()">הירשם</button>
+  </form>
+
+  <p class="login-link">יש לך כבר חשבון? <a routerLink="/login">התחבר כאן</a></p>
+</section>

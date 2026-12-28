@@ -1,0 +1,19 @@
+<section class="login">
+    <form class="card" (ngSubmit)="onSubmit()">
+        <h1 class="visually-hidden">התחברות</h1>
+        <div class="field">
+            <label for="username">שם משתמש:</label>
+            <input type="text" id="username" name="username" autocomplete="username" [(ngModel)]="username" />
+        </div>
+        <div class="field">
+            <label for="phoneNumber">מספר טלפון:</label>
+            <input type="tel" id="phoneNumber" name="phoneNumber" autocomplete="tel" [(ngModel)]="phoneNumber" />
+        </div>
+        @if (error()) {
+            <p class="error" role="alert">{{ error() }}</p>
+        }
+        <button type="submit" [disabled]="loading()">התחבר</button>
+    </form>
+
+    <p class="register-link">אין לך עדיין חשבון? <a routerLink="/register">הרשם כאן</a></p>
+</section>

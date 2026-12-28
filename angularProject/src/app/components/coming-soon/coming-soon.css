@@ -1,0 +1,98 @@
+/*
+  עמוד "בקרוב". אין לו שקף במצגת האפיון, ולכן הוא נבנה מהצבעים והסגנונות של שאר המסכים.
+
+  צבעים מהמצגת:
+    רקע        #C1DAF2
+    כרטיס      #C8DEF4
+    כותרת      #F5B82E
+    צל, מסגרת  #FF3399
+*/
+
+:host {
+  /* שכבה מעל כרטיסי דף הבית: מטשטשת את מה שמאחוריה, והכרטיסים נשארים נראים אבל עכורים */
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  direction: rtl;
+  background-color: rgba(193, 218, 242, 0.35);
+  backdrop-filter: blur(6px);
+  animation: fade-in 0.4s ease-out;
+}
+
+/* ריבוע לבנבן שקוף למחצה במרכז, כמו הודעת הכישלון בלוח */
+.coming-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 420px;
+  max-width: 100%;
+  padding: 40px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 36px;
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 6px rgba(255, 51, 153, 0.62745);
+  text-align: center;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* כותרת: צהוב, 28pt (37px), מודגש */
+.title {
+  margin: 0;
+  color: #f5b82e;
+  font-size: 37px;
+  font-weight: 700;
+}
+
+/* טקסט: 18pt (24px), בצבע כהה (#0E2841 מערכת הצבעים של המצגת), כי לבן לא נקרא על רקע לבנבן */
+.text {
+  margin: 0;
+  color: #0e2841;
+  font-size: 24px;
+}
+
+/*
+  כפתור חזרה: כמו כפתור "כניסה לחשבון" במצגת (שקף 4):
+  מסגרת ורודה בעובי 2px, טקסט צהוב מודגש ב-14pt (19px), בלי רקע.
+*/
+.back-link {
+  margin-top: 16px;
+  padding: 6px 24px;
+  border: 2px solid #ff3399;
+  border-radius: 6px;
+  color: #f5b82e;
+  font-size: 19px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s ease;
+}
+
+.back-link:hover {
+  transform: scale(1.05);
+}
+
+.back-link:focus-visible {
+  outline: 3px solid #f5b82e;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    animation: none;
+  }
+
+  .back-link {
+    transition: none;
+  }
+}

@@ -1,0 +1,120 @@
+/*
+  העיצוב לפי אפיון המסכים, שקף 2 (כניסה לחשבון).
+  המידות הומרו מהמצגת: שקף ברוחב 12192000 EMU שווה 1280px.
+
+  צבעים מהמצגת:
+    רקע המסך     #C1DAF2
+    כרטיס הטופס  #DFECF9
+    שדה / כפתור  #C8DEF4
+    קישור        #FF3399
+*/
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+  background-color: #c1daf2;
+  direction: rtl;
+  padding: 24px 16px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.login {
+  width: 100%;
+  max-width: 640px;
+}
+
+/* כרטיס הטופס: 479x315 במצגת */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  box-sizing: border-box;
+  padding: 48px 32px;
+  background-color: #dfecf9;
+  border-radius: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 240px;
+  max-width: 100%;
+}
+
+label {
+  font-size: 16px;
+  font-weight: bold;
+  color: #1f2d4d;
+}
+
+/* שדה קלט: 180x25 במצגת */
+input {
+  box-sizing: border-box;
+  height: 33px;
+  padding: 0 12px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background-color: #c8def4;
+  font: inherit;
+  color: #1f2d4d;
+}
+
+input:focus {
+  outline: none;
+  border-color: #ff3399;
+}
+
+.error {
+  margin: 0;
+  font-size: 14px;
+  color: #b00020;
+}
+
+/* כפתור התחבר: 109x47 במצגת */
+button {
+  min-width: 145px;
+  height: 48px;
+  border: none;
+  border-radius: 12px;
+  background-color: #c8def4;
+  font: inherit;
+  font-size: 18px;
+  color: #1f2d4d;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background-color: #b3d0ee;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.register-link {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 15px;
+  color: #ff3399;
+}
+
+.register-link a {
+  color: #ff3399;
+  font-weight: bold;
+}

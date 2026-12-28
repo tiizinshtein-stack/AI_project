@@ -1,0 +1,32 @@
+<section class="history">
+  <h1>היסטורית משחקים</h1>
+
+  <div class="layout">
+    <!-- בשקף: רשימת המשחקים מימין, התוצאות באמצע והמיון משמאל -->
+    <nav class="filter" aria-label="סינון לפי משחק">
+      <button type="button" [class.selected]="gameId() === null" (click)="gameId.set(null)">כל המשחקים</button>
+      @for (g of games; track g.id) {
+        <button type="button" [class.selected]="gameId() === g.id" (click)="gameId.set(g.id)">{{ g.title }}</button>
+      }
+    </nav>
+
+    <div class="results">
+      @if (history().length) {
+        <ul class="list">
+          @for (w of history(); track w.id) {
+            <li><app-win-row [win]="w" /></li>
+          }
+        </ul>
+      } @else {
+        <p class="empty">אין משחקים להצגה.</p>
+      }
+    </div>
+
+    <div class="sort" role="group" aria-label="מיון">
+      <span class="sort-title">מיון</span>
+      @for (o of sortOptions; track o.key) {
+        <button type="button" [class.selected]="sortKey() === o.key" (click)="sortKey.set(o.key)">{{ o.label }}</button>
+      }
+    </div>
+  </div>
+</section>

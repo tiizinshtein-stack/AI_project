@@ -1,0 +1,22 @@
+<header>
+  <a class="logo" routerLink="/home">Canuka Games</a>
+
+  <nav>
+    <a routerLink="/home" routerLinkActive="active">בית</a>
+    <a routerLink="/memory-game/setup" routerLinkActive="active">משחק הזיכרון</a>
+    @if (currentUser()) {
+      <a routerLink="/history-games" routerLinkActive="active">היסטוריית משחקים</a>
+      <a routerLink="/profile" routerLinkActive="active">פרופיל</a>
+    }
+  </nav>
+
+  <div class="user-area">
+    @if (currentUser(); as user) {
+      <span class="greeting">שלום {{ user.firstName }}</span>
+      <button type="button" class="pill" (click)="logout()">התנתק</button>
+    } @else {
+      <span class="greeting">שלום אורח</span>
+      <a class="pill" routerLink="/login">כניסה לחשבון</a>
+    }
+  </div>
+</header>

@@ -1,0 +1,37 @@
+<section class="profile">
+  <h1 class="visually-hidden">הפרופיל שלי</h1>
+
+  @if (user(); as u) {
+    <dl class="fields">
+      <div class="field">
+        <dt>שם פרטי:</dt>
+        <dd>{{ u.firstName }}</dd>
+      </div>
+      <div class="field">
+        <dt>שם משפחה:</dt>
+        <dd>{{ u.lastName }}</dd>
+      </div>
+      <div class="field">
+        <dt>שם משתמש:</dt>
+        <dd>{{ u.username }}</dd>
+      </div>
+      <div class="field">
+        <dt>תעודת זהות:</dt>
+        <dd>{{ u.idNumber }}</dd>
+      </div>
+      <div class="field">
+        <dt>כתובת מייל:</dt>
+        <dd>{{ u.email }}</dd>
+      </div>
+      <div class="field">
+        <dt>מספר טלפון:</dt>
+        <dd>{{ u.phoneNumber }}</dd>
+      </div>
+    </dl>
+  }
+
+  <nav class="actions">
+    <a class="action" routerLink="/my-records">השיאים שלי</a>
+    <a class="action" routerLink="/history-games">היסטורית משחקים</a>
+  </nav>
+</section>

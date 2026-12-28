@@ -1,0 +1,112 @@
+/*
+  העיצוב לפי אפיון המסכים, שקף 10 (היסטורית משחקים).
+  המידות הומרו מהמצגת: שקף ברוחב 12192000 EMU שווה 1280px.
+  צבעים: רקע #C1DAF2, כפתורים #C8DEF4, כותרת #F5B82E.
+*/
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+  background-color: #c1daf2;
+  direction: rtl;
+  padding: 32px 16px;
+}
+
+.history {
+  width: 100%;
+  max-width: 1200px;
+}
+
+h1 {
+  margin: 0 0 32px;
+  font-size: 37px;
+  text-align: center;
+  color: #f5b82e;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* ב-RTL העמודה הראשונה מימין: סינון, תוצאות, מיון */
+.layout {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 190px;
+  gap: 24px;
+  align-items: start;
+}
+
+.filter,
+.sort {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sort {
+  padding: 16px;
+  border-radius: 16px;
+  background-color: #c8def4;
+}
+
+.sort-title {
+  font-weight: bold;
+  text-align: center;
+  color: #1f2d4d;
+}
+
+/* כפתור סינון: 108x25 במצגת */
+button {
+  box-sizing: border-box;
+  min-height: 33px;
+  padding: 0 12px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background-color: #c8def4;
+  font: inherit;
+  color: #1f2d4d;
+  cursor: pointer;
+}
+
+.sort button {
+  background-color: #dfecf9;
+}
+
+button:hover {
+  background-color: #b3d0ee;
+}
+
+button.selected {
+  border-color: #ff3399;
+  font-weight: bold;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty {
+  margin: 0;
+  text-align: center;
+  font-size: 18px;
+  color: #1f2d4d;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filter {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  h1 {
+    font-size: 26px;
+  }
+}

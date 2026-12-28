@@ -1,0 +1,14 @@
+<section class="home">
+    <h1 class="visually-hidden">משחקים</h1>
+
+    <ul class="games">
+        @for (game of games; track game.id) {
+            <li>
+                <a class="game-card" [routerLink]="game.route" (click)="selectGame(game.id)">{{ game.title }}</a>
+            </li>
+        }
+    </ul>
+</section>
+
+<!-- כאן מוצגת שכבת "בקרוב" (route-בן coming-soon) מעל הכרטיסים -->
+<router-outlet></router-outlet>

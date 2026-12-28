@@ -1,0 +1,28 @@
+/*
+  הפוטר בסגנון הכותרת העליונה (אפיון המסכים, שקף 4):
+  רקע #C1DAF2, קו ורוד #FF3399 ושם האתר בצהוב #F5B82E.
+*/
+
+:host {
+  display: block;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  box-sizing: border-box;
+  padding: 10px 24px;
+  background-color: #c1daf2;
+  border-top: 1px solid #ff3399;
+  direction: rtl;
+  font-size: 14px;
+  color: #1f2d4d;
+}
+
+.name {
+  font-weight: bold;
+  color: #f5b82e;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}

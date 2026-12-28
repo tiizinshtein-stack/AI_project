@@ -1,0 +1,19 @@
+<section class="wins-page">
+  <header class="wins-header">
+    <h1 class="wins-title">משחק הזיכרון – השיאים שלי</h1>
+    <a class="new-game" routerLink="/memory-game/setup">משחק חדש</a>
+  </header>
+
+  <ul class="wins-list">
+    @for (w of displayWins(); track w.id) {
+      <li class="win-row" [class.is-new]="w.id === newWinId()">
+        <span>נקודות: {{ w.points }}</span>
+        <span>תאריך: {{ w.playedAt | date:'dd.MM.yyyy' }}</span>
+        <span>שעה: {{ w.playedAt | date:'HH:mm' }}</span>
+        <span>רמה: {{ w.level }}</span>
+        <span>מספר משחק: {{ w.gameNumber }}</span>
+        <span>זמן: {{ w.timeTaken }} שניות</span>
+      </li>
+    }
+  </ul>
+</section>
