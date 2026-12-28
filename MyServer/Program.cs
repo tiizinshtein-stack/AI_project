@@ -4,6 +4,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddSingleton<DataStore>();
+builder.Services.AddSingleton<TokenStore>();
 
 // מאפשר לאפליקציית האנגולר (localhost:4200) לפנות לשרת
 builder.Services.AddCors(o => o.AddDefaultPolicy(p =>

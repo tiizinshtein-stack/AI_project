@@ -23,3 +23,5 @@ public class LoginRequest
     public string Username { get; set; } = "";
     public string PhoneNumber { get; set; } = "";
 }
+
+public record LoginResponse(User User, string Token);

@@ -6,6 +6,7 @@ import { firstValueFrom } from 'rxjs';
 import { RegisterData } from '../models/register-data.model';
 
 const CURRENT_KEY = 'currentUser';
+const TOKEN_KEY = 'token';
 
 export type LoginResult = 'ok' | 'invalid' | 'server error' | 'error' | 'server off'
 export type RegisterResult = 'ok' | 'conflict' | 'server error' | 'error' | 'server off'
@@ -29,10 +30,13 @@ export class Auth {
     }
 
     public currentUser = signal<User | null>(this.userFromLS());
+    public token = signal<string | null>(localStorage.getItem(TOKEN_KEY));
 
     login = async (un: string, pn: string): Promise<LoginResult> => {
         try {
-            const user = await firstValueFrom(this.http.post<User>(`${API_URL}/api/auth/login`, { username: un, phoneNumber: pn }));
+            const { user, token } = await firstValueFrom(this.http.post<{ user: User; token: string }>(`${API_URL}/api/auth/login`, { username: un, phoneNumber: pn }));
+            this.token.set(token);
+            localStorage.setItem(TOKEN_KEY, token)
             this.currentUser.set(user);
             localStorage.setItem(CURRENT_KEY, JSON.stringify(user))
             return 'ok'
@@ -68,6 +72,8 @@ export class Auth {
     logout = () => {
         this.currentUser.set(null);
         localStorage.removeItem(CURRENT_KEY);
+        this.token.set(null);
+        localStorage.removeItem(TOKEN_KEY);
     }
 
     usernameExists = async (username: string): Promise<boolean> => {
