@@ -5,6 +5,8 @@ import { levelNumber } from '../../models/level-config.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TimerGameTimePipe } from '../../pipes/game-time-pipe';
 import { MemoryFail } from '../memory-fail/memory-fail';
+import { CurrentGame } from '../../../core/services/current-game';
+import { MEMORY_GAME_ID } from '../../services/game-config';
 
 
 @Component({
@@ -17,6 +19,7 @@ export class MemoryBoard implements OnDestroy, OnInit  {
   protected gameService = inject(MemoryGame);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
+  private currentGame = inject(CurrentGame);
 
   level = null
 
@@ -31,6 +34,8 @@ export class MemoryBoard implements OnDestroy, OnInit  {
   });
 
   ngOnInit(): void {
+    // אפשר להגיע ללוח בלי לעבור בדף הבית (רענון, כתובת ישירה, ניווט של הסוכן)
+    this.currentGame.select(MEMORY_GAME_ID);
     this.route.params.subscribe(params => {
       this.level = params['level'];
       if (!this.level || ![1, 2, 3].includes(+this.level)) {

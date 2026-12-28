@@ -3,6 +3,7 @@ import { CurrentGame } from '../../../core/services/current-game';
 import { Wins } from '../../../core/services/wins';
 import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
+import { MEMORY_GAME_ID } from '../../services/game-config';
 
 @Component({
   imports: [RouterLink, DatePipe],
@@ -25,6 +26,7 @@ export class MemoryWinPage implements OnDestroy {
   })
 
   constructor() {
+    this.currentGame.select(MEMORY_GAME_ID);
     // טבלת השיאים של המשחק הזה, מהשרת
     this.wins.load({ gameId: this.currentGame.gameId() ?? 0 });
     // אחרי שהרשימה צוירה: גוללים לשורה החדשה, למקרה שהיא מחוץ למסך
