@@ -19,11 +19,11 @@
         <dt>תעודת זהות:</dt>
         <dd>{{ u.idNumber }}</dd>
       </div>
-      <div class="field">
+      <div id="profile-email" class="field">
         <dt>כתובת מייל:</dt>
         <dd>{{ u.email }}</dd>
       </div>
-      <div class="field">
+      <div id="profile-phone" class="field">
         <dt>מספר טלפון:</dt>
         <dd>{{ u.phoneNumber }}</dd>
       </div>
@@ -33,5 +33,6 @@
   <nav class="actions">
     <a class="action" routerLink="/my-records">השיאים שלי</a>
     <a class="action" routerLink="/history-games">היסטורית משחקים</a>
+    <a class="action" routerLink="/ai-usage">עלויות ושימוש</a>
   </nav>
 </section>

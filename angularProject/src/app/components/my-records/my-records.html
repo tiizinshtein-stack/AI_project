@@ -1,3 +1,17 @@
 <section class="records">
-<span>אין לי מה להציג כאן</span>
+  <div id="my-goals">
+    @if (goals().length) {
+      <h1>היעדים שלי</h1>
+      <ul class="list">
+        @for (g of goals(); track g.id) {
+          <li class="goal">
+            <strong>{{ g.text }}</strong>
+            <span>{{ gameTitle(g.gameId) }} · רמה {{ g.level }} · {{ g.targetPoints }} נקודות · {{ g.createdAt | date: 'dd.MM.yyyy' }}</span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="empty">אין לי מה להציג כאן</p>
+    }
+  </div>
 </section>

@@ -4,3 +4,22 @@
 body {
   margin: 0;
 }
+
+/* הדגשה של אלמנט שהסוכן מצביע עליו */
+.agent-highlight {
+  outline: 4px solid #f5a623;
+  outline-offset: 4px;
+  border-radius: 8px;
+  animation: agent-pulse 0.8s ease-in-out 3;
+}
+
+@keyframes agent-pulse {
+  50% { outline-color: transparent; }
+}
+
+/* כשהצ'אט פתוח במסך רחב, העמוד זז הצידה כדי ששום דבר לא יוסתר */
+@media (min-width: 900px) {
+  body:has(.agent-panel) main {
+    margin-left: 360px;
+  }
+}

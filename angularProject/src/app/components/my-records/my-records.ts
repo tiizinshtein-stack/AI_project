@@ -1,15 +1,16 @@
 import { Component, computed, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { DatePipe } from '@angular/common';
 import { Auth } from '../../core/services/auth';
 import { Wins } from '../../core/services/wins';
-import { WinRow } from '../win-row/win-row';
+import { Goals } from '../../core/services/goals';
+import { gamesArr } from '../../core/data/games';
 
 // מזהה משחק הזיכרון ב-gamesArr
 const MEMORY_GAME_ID = 1;
 
 /** השיאים של המשתמש במשחק הזיכרון: מהניקוד הגבוה לנמוך (אפיון המסכים, שקף 9). */
 @Component({
-  imports: [RouterLink, WinRow],
+  imports: [DatePipe],
   selector: 'app-my-records',
   styleUrl: './my-records.css',
   templateUrl: './my-records.html',
@@ -17,12 +18,19 @@ const MEMORY_GAME_ID = 1;
 export class MyRecords {
   private auth = inject(Auth);
   private wins = inject(Wins);
+  private goalsService = inject(Goals);
+  protected goals = this.goalsService.goals;
 
   constructor() {
+    this.goalsService.load();
     this.wins.load({
       userId: Number(this.auth.currentUser()?.idNumber ?? 0),
       gameId: MEMORY_GAME_ID,
     });
+  }
+
+  protected gameTitle(gameId: number): string {
+    return gamesArr.find((g) => g.id === gameId)?.title ?? '';
   }
 
   protected records = computed(() => {

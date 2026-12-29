@@ -7,6 +7,7 @@ import { Register } from './components/register/register';
 import { Profile } from './components/profile/profile';
 import { HistoryGames } from './components/history/history';
 import { MyRecords } from './components/my-records/my-records';
+import { AiUsage } from './components/ai-usage/ai-usage';
 import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
@@ -29,6 +30,7 @@ export const routes: Routes = [
             { path: 'profile', component: Profile },
             { path: 'history-games', component: HistoryGames },
             { path: 'my-records', component: MyRecords },
+            { path: 'ai-usage', component: AiUsage },
             {
                 path: 'memory-game',
                 loadChildren: () =>

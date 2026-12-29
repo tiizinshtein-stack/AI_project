@@ -1,0 +1,36 @@
+<section class="usage">
+  <h1>עלויות ושימוש</h1>
+
+  @if (report(); as r) {
+    <table>
+      <thead>
+        <tr><th>תאריך</th><th>פיצ'ר</th><th>עלות ($)</th><th>זמן (מ"ש)</th><th>סטטוס</th></tr>
+      </thead>
+      <tbody>
+        @for (log of r.logs; track log.id) {
+          <tr>
+            <td>{{ log.createdAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+            <td>{{ log.feature }}</td>
+            <td>{{ log.costUsd | number: '1.4-4' }}</td>
+            <td>{{ log.latencyMs | number: '1.0-0' }}</td>
+            <td>{{ log.status }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5">אין עדיין נתונים.</td></tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2">סה"כ {{ r.calls }} פעולות</td>
+          <td>{{ r.totalCostUsd | number: '1.4-4' }}</td>
+          <td>ממוצע {{ r.averageLatencyMs | number: '1.0-0' }}</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  } @else if (failed()) {
+    <p>לא הצלחתי לטעון את הנתונים.</p>
+  } @else {
+    <p>טוען...</p>
+  }
+</section>

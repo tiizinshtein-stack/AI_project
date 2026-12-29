@@ -1,0 +1,50 @@
+@if (auth.currentUser()) {
+  @if (agent.isOpen()) {
+    <aside class="agent-panel" aria-label="צ'אט עם הסוכן">
+      <header>העוזר החכם</header>
+
+      <div class="messages" #list aria-live="polite">
+        @for (m of agent.messages(); track $index) {
+          <p class="message" [class.user]="m.role === 'user'">{{ m.text }}</p>
+        } @empty {
+          <p class="hint">אפשר לבקש ניווט באתר, או לשאול על ההתקדמות שלך.</p>
+        }
+
+        @if (agent.pending(); as p) {
+          <div class="approval">
+            <strong>{{ p.goal.text }}</strong>
+            <span>{{ gameTitle(p.goal.gameId) }} · רמה {{ p.goal.level }} · {{ p.goal.targetPoints }} נקודות</span>
+
+            <div class="buttons">
+              <button type="button" (click)="approve()" [disabled]="agent.loading()">אישור</button>
+              <button type="button" (click)="showFeedback.set(true)" [disabled]="agent.loading()">יעד אחר</button>
+              <button type="button" (click)="cancel()" [disabled]="agent.loading()">ביטול</button>
+            </div>
+
+            @if (showFeedback()) {
+              <form (submit)="$event.preventDefault(); askForAnother(feedback())">
+                <input type="text" aria-label="מה לשנות ביעד" placeholder="מה לשנות?"
+                       [value]="feedback()" (input)="feedback.set($any($event.target).value)" />
+                <button type="submit" [disabled]="agent.loading() || !feedback().trim()">שליחה</button>
+              </form>
+            }
+          </div>
+        }
+
+        @if (agent.loading()) {
+          <p class="thinking">חושב...</p>
+        }
+      </div>
+
+      <form class="input-row" (submit)="$event.preventDefault(); send()">
+        <input type="text" aria-label="הודעה לסוכן" placeholder="כתבי הודעה..."
+               [value]="text()" (input)="text.set($any($event.target).value)" />
+        <button type="submit" [disabled]="agent.loading() || !text().trim()">שליחה</button>
+      </form>
+    </aside>
+  }
+
+  <button type="button" class="fab" (click)="toggle()" [attr.aria-expanded]="agent.isOpen()">
+    {{ agent.isOpen() ? 'סגירה' : 'עוזר' }}
+  </button>
+}

@@ -86,3 +86,13 @@ h1 {
     font-size: 26px;
   }
 }
+
+.goal {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: #dfecf9;
+  color: #1f2d4d;
+}

@@ -1,5 +1,5 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { Auth } from '../../core/services/auth';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { Agent } from '../../core/services/agent'; import { Auth } from '../../core/services/auth';
 import { Wins } from '../../core/services/wins';
 import { gamesArr } from '../../core/data/games';
 import { WinRow } from '../win-row/win-row';
@@ -16,6 +16,7 @@ type SortKey = 'highest' | 'lowest' | 'newest' | 'oldest';
 export class HistoryGames {
   private auth = inject(Auth);
   private wins = inject(Wins);
+  private agent = inject(Agent);
 
   protected games = gamesArr;
   protected sortOptions: { key: SortKey; label: string }[] = [
@@ -31,6 +32,13 @@ export class HistoryGames {
 
   constructor() {
     this.wins.load({ userId: Number(this.auth.currentUser()?.idNumber ?? 0) });
+        // רושמים בסרוויס שתי פונקציות, כדי שהסוכן יוכל למיין ולסנן
+    this.agent.registerHistory({
+      setSort: value => this.sortKey.set(value),
+      setGameFilter: id => this.gameId.set(id),
+    });
+    // כשעוזבים את העמוד מבטלים את הרישום
+    inject(DestroyRef).onDestroy(() => this.agent.unregisterHistory());
   }
 
   protected history = computed(() => {
