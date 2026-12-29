@@ -1,0 +1,21 @@
+### התחברות
+# @name login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{ "username": "foo", "phoneNumber": "0500000000" }
+
+### פנייה לסוכן
+# @name chat
+POST http://localhost:5000/api/agent/chat
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "message": "איך אני מתקדמת?", "currentRoute": "/home" }
+
+### אישור היעד
+POST http://localhost:5000/api/agent/coach/resume
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "workflowId": "{{chat.response.body.workflowId}}", "approved": true, "feedback": null }
